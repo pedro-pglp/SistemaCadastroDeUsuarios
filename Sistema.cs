@@ -15,14 +15,17 @@ namespace SistemC
         private static Sistema _instance;
         private Usuario _usuarioAutenticado;
 
-        private Sistema(Usuario usario)
+        private Sistema(Usuario usuario)
         {
             InitializeComponent();
 
-                _usuarioAutenticado = usario;
+                _usuarioAutenticado = usuario;
 
-            Text = "SistemaC [v0. 1} / {usuario.Nome}";
-            mnuUsuarioCredencial.Enabled = Usuario.Credencial != null && Usuario.Credencial.Gerente; 
+            this.Text = $"SistemaC [v0.1] - {_usuarioAutenticado.Nome}";
+
+            bool isGerente = _usuarioAutenticado.Credencial?.Gerente ?? false;
+                
+            mnuUsuarioCredencial.Enabled = isGerente;
 
         }
 

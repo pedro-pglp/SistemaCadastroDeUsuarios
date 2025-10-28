@@ -22,12 +22,15 @@ namespace SistemC
 
             _usuario = new Usuario();
             Credencial cred = new Credencial();
-
+            
             _usuario.Credencial = cred;
-            _usuario.Nome = "Administrador"; 
-            _usuario.Credencial.User = "admin";
+            _usuario.Credencial.User = "admin"; 
+            _usuario.Nome = "Administrador";        
             _usuario.Credencial.Senha = "Adm123";
             _usuario.Credencial.Gerente = true;
+
+            if (lblAlerta != null) lblAlerta.Visible = false;
+
         }
 
 
