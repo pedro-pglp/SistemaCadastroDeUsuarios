@@ -3,14 +3,65 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+using System.Security.Cryptography;
+using System.Text;
 
 namespace SistemC
 {
     public class Credencial
     {
         public UInt32 Id { get; set; }
-        public Usuario UsuarioRelacional { get; set; }
-        public String Senha { get; set; }
-        public String Usuario { get; set; }
+        public const String SALT = "1FnM6_";
+        public String? User { get; set; }
+        private String? _senha;
+
+        public String? Senha
+        {
+            get => _senha;
+            set
+            {
+                _senha = ComputeSHA256(value, SALT);
+            }
+        }
+        public Boolean Gerente { get; set; } = false;
+        public DateTime? UltimoAcesso { get; set; }
+        public Usuario? Usuario { get; set; }
+
+        #region Hashing
+        public static String ComputeSHA256(String input)
+        {
+            return ComputeSHA256(input, null);
+        }
+
+        public static String ComputeSHA256(String input, String salt)
+        {
+            String hash = String.Empty;
+
+            // 
+            // https://learn.microsoft.com/en-us/dotnet/standard/security/cryptographic-services
+            // https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.sha256?view=netframework-4.8
+            // https://www.techiedelight.com/generate-sha-256-hash-of-string-csharp/
+            // 
+
+            // Initialize a SHA256 hash object
+            using (SHA256 sha256 = SHA256.Create())
+            {
+                // Compute the hash of the given string
+                byte[] hashValue = sha256.ComputeHash(
+                    Encoding.UTF8.GetBytes(salt + input));
+
+                // Convert the byte array to string format
+                foreach (byte b in hashValue)
+                {
+                    hash += $"{b:X2}";
+                }
+            }
+
+            return hash;
+        }
+        #endregion
+
     }
 }

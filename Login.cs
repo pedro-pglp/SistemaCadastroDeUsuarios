@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Security.Cryptography;
 
 namespace SistemC
 {
@@ -18,6 +19,15 @@ namespace SistemC
         public Login()
         {
             InitializeComponent();
+
+            _usuario = new Usuario();
+            Credencial cred = new Credencial();
+
+            _usuario.Credencial = cred;
+            _usuario.Nome = "Administrador"; 
+            _usuario.Credencial.User = "admin";
+            _usuario.Credencial.Senha = "Adm123";
+            _usuario.Credencial.Gerente = true;
         }
 
 
@@ -53,9 +63,16 @@ namespace SistemC
         {
             if (e.KeyCode == Keys.Enter)
             {
-              if (txtUsuario.Text == _usuario.Credencial.Usuario
+                String senhaDigitadaHash = Credencial.ComputeSHA256(txtSenha.Text, Credencial.SALT);
+                    if (txtUsuario.Text == _usuario.Credencial.User
+                        && senhaDigitadaHash == _usuario.Credencial.Senha)  ;
+                
+              if (txtUsuario.Text == _usuario.Credencial.User
                     && txtSenha.Text == _usuario.Credencial.Senha)
                 {
+                    // Atualizar a data/hora do último acesso
+                    _usuario.Credencial.UltimoAcesso = DateTime.Now;
+
                     // limpa o formulario
                     txtUsuario.Clear();
                     txtSenha.Clear();
@@ -64,15 +81,19 @@ namespace SistemC
                     txtUsuario.Focus();
 
                     // fecha janela atual   
-                    // Hide();
+                      Hide();
 
                     // abre janela do sistema
-                    // Sistema.GetInstance(_usuario).Show();
+                     Sistema.GetInstance(_usuario).Show();
 
-                
+                    this.Show();
+
                 }
               else
                 {
+                    txtSenha.Clear();
+                    txtUsuario.Focus();
+
                     // mostra alerta se tiver errado
                     lblAlerta.Visible = true;
                     txtUsuario.Focus();
