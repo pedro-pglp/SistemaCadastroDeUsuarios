@@ -14,9 +14,16 @@ namespace SistemC
     {
         public UInt32 Id { get; set; }
         public const String SALT = "1FnM6_";
-        public String? User { get; set; }
-        private String? _senha;
 
+        [Required]
+        [StringLength(250)]
+        public String? Email { get; set; }
+
+        public String? User {  get; set; }
+
+        private String? _senha;
+        [Required]
+        [StringLength(64)]
         public String? Senha
         {
             get => _senha;
@@ -25,9 +32,11 @@ namespace SistemC
                 _senha = ComputeSHA256(value, SALT);
             }
         }
-        public Boolean Gerente { get; set; } = false;
+        public Boolean Administrador { get; set; } = false;
         public DateTime? UltimoAcesso { get; set; }
-        public Usuario? Usuario { get; set; }
+
+        [Required]
+        public Usuario? UsuarioRelacinado { get; set; }
 
         #region Hashing
         public static String ComputeSHA256(String input)

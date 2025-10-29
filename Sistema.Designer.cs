@@ -33,6 +33,7 @@
             sairToolStripMenuItem = new ToolStripMenuItem();
             mnucadastro = new ToolStripMenuItem();
             mnuUsuarioCredencial = new ToolStripMenuItem();
+            mnuCadastroAdmin = new ToolStripMenuItem();
             mnuRelatorio = new ToolStripMenuItem();
             mnuUsuariosRelatorip = new ToolStripMenuItem();
             mnuAjuda = new ToolStripMenuItem();
@@ -61,12 +62,13 @@
             // 
             sairToolStripMenuItem.Name = "sairToolStripMenuItem";
             sairToolStripMenuItem.RightToLeftAutoMirrorImage = true;
-            sairToolStripMenuItem.Size = new Size(180, 22);
+            sairToolStripMenuItem.Size = new Size(93, 22);
             sairToolStripMenuItem.Text = "&Sair";
+            sairToolStripMenuItem.Click += mnuArquivoSair_Click;
             // 
             // mnucadastro
             // 
-            mnucadastro.DropDownItems.AddRange(new ToolStripItem[] { mnuUsuarioCredencial });
+            mnucadastro.DropDownItems.AddRange(new ToolStripItem[] { mnuUsuarioCredencial, mnuCadastroAdmin });
             mnucadastro.Name = "mnucadastro";
             mnucadastro.Size = new Size(72, 20);
             mnucadastro.Text = "&Cadasatro";
@@ -74,8 +76,14 @@
             // mnuUsuarioCredencial
             // 
             mnuUsuarioCredencial.Name = "mnuUsuarioCredencial";
-            mnuUsuarioCredencial.Size = new Size(180, 22);
+            mnuUsuarioCredencial.Size = new Size(114, 22);
             mnuUsuarioCredencial.Text = "&Usuário";
+            // 
+            // mnuCadastroAdmin
+            // 
+            mnuCadastroAdmin.Name = "mnuCadastroAdmin";
+            mnuCadastroAdmin.Size = new Size(114, 22);
+            mnuCadastroAdmin.Text = "&ADMIN";
             // 
             // mnuRelatorio
             // 
@@ -87,7 +95,7 @@
             // mnuUsuariosRelatorip
             // 
             mnuUsuariosRelatorip.Name = "mnuUsuariosRelatorip";
-            mnuUsuariosRelatorip.Size = new Size(180, 22);
+            mnuUsuariosRelatorip.Size = new Size(119, 22);
             mnuUsuariosRelatorip.Text = "&Usuários";
             mnuUsuariosRelatorip.Click += relatórioToolStripMenuItem_Click;
             // 
@@ -101,7 +109,7 @@
             // mnuSobreAjuda
             // 
             mnuSobreAjuda.Name = "mnuSobreAjuda";
-            mnuSobreAjuda.Size = new Size(180, 22);
+            mnuSobreAjuda.Size = new Size(104, 22);
             mnuSobreAjuda.Text = "&Sobre";
             // 
             // Sistema
@@ -113,6 +121,7 @@
             MainMenuStrip = menuStrip1;
             Name = "Sistema";
             Text = "Sistema";
+            FormClosing += Sistema_FormClosing;
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
             ResumeLayout(false);
@@ -130,5 +139,6 @@
         private ToolStripMenuItem mnuAjuda;
         private ToolStripMenuItem mnuSobreAjuda;
         private ToolStripMenuItem mnuUsuarioCredencial;
+        private ToolStripMenuItem mnuCadastroAdmin;
     }
 }

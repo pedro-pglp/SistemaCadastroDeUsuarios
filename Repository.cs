@@ -9,20 +9,22 @@ using MySql.Data.MySqlClient;
 using System.Configuration;
 using System.Data.Common;
 
+
+
 namespace SistemC
 {
     public class Repository : DbContext
     {
         private static MySqlConnection _databaseConnection;
 
-        private static readonly String _conectionParams = "@server=127.0.0.1;port=3307;uid=root;pwd=;database=SistemC";
+        private static readonly String _conectionParams = "@server=127.0.0.1;port=3306;uid=root;pwd=;database=SistemC";
 
         public Repository() => Database.EnsureCreated();
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             base.OnConfiguring(optionsBuilder);
-            optionsBuilder.UseSqlServer(_conectionParams);
+            optionsBuilder.UseMySQL(_conectionParams);
         }
 
 

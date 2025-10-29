@@ -31,7 +31,6 @@
             lblNome = new Label();
             lblSenha = new Label();
             panel1 = new Panel();
-            btnSalvar = new Button();
             lblAlerta = new Label();
             txtSenha = new TextBox();
             txtUsuario = new TextBox();
@@ -63,7 +62,6 @@
             // panel1
             // 
             panel1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            panel1.Controls.Add(btnSalvar);
             panel1.Controls.Add(lblAlerta);
             panel1.Controls.Add(txtSenha);
             panel1.Controls.Add(txtUsuario);
@@ -75,27 +73,17 @@
             panel1.Size = new Size(437, 298);
             panel1.TabIndex = 2;
             // 
-            // btnSalvar
-            // 
-            btnSalvar.Font = new Font("Segoe UI", 12F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
-            btnSalvar.Location = new Point(323, 222);
-            btnSalvar.Name = "btnSalvar";
-            btnSalvar.Size = new Size(75, 35);
-            btnSalvar.TabIndex = 6;
-            btnSalvar.Text = "Salvar";
-            btnSalvar.UseVisualStyleBackColor = true;
-            // 
             // lblAlerta
             // 
             lblAlerta.AutoSize = true;
             lblAlerta.BackColor = Color.Yellow;
-            lblAlerta.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblAlerta.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblAlerta.ForeColor = Color.Red;
-            lblAlerta.Location = new Point(44, 242);
+            lblAlerta.Location = new Point(44, 232);
             lblAlerta.Name = "lblAlerta";
-            lblAlerta.Size = new Size(96, 15);
+            lblAlerta.Size = new Size(179, 25);
             lblAlerta.TabIndex = 5;
-            lblAlerta.Text = "Usuário Inválido";
+            lblAlerta.Text = "Credencial inválida";
             // 
             // txtSenha
             // 
@@ -104,6 +92,7 @@
             txtSenha.Name = "txtSenha";
             txtSenha.Size = new Size(271, 33);
             txtSenha.TabIndex = 4;
+            txtSenha.KeyUp += txtSenha_KeyUp;
             // 
             // txtUsuario
             // 
@@ -113,6 +102,7 @@
             txtUsuario.Size = new Size(271, 33);
             txtUsuario.TabIndex = 3;
             txtUsuario.TextChanged += txtUsuario_TextChanged;
+            txtUsuario.KeyUp += txtUsuario_KeyUp;
             // 
             // lblLogin
             // 
@@ -144,7 +134,6 @@
         private Panel panel1;
         private TextBox txtUsuario;
         private Label lblLogin;
-        private Button btnSalvar;
         private Label lblAlerta;
         private TextBox txtSenha;
     }

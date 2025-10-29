@@ -13,21 +13,34 @@ namespace SistemC
 {
     public partial class Login : Form
     {
-        private static Login _instance;
+        private static Login? _instance;
         private Usuario _usuario;
 
         public Login()
         {
             InitializeComponent();
 
-            _usuario = new Usuario();
-            Credencial cred = new Credencial();
-            
-            _usuario.Credencial = cred;
-            _usuario.Credencial.User = "admin"; 
-            _usuario.Nome = "Administrador";        
+
+            Credencial credencial = new Credencial()
+            {
+                Id = 001,
+                User = "adm",
+                Senha = "Adm123",
+                Administrador = false
+            };
+
+            _usuario = new Usuario()
+            {
+                Id = 001,
+                Nome = "Ana Zaira",
+                Credencial = credencial
+            };
+
+            _usuario.Credencial = credencial;
+            _usuario.Credencial.User = "admin";
+            _usuario.Nome = "Administrador";
             _usuario.Credencial.Senha = "Adm123";
-            _usuario.Credencial.Gerente = true;
+            _usuario.Credencial.Administrador = true;
 
             if (lblAlerta != null) lblAlerta.Visible = false;
         }
@@ -41,15 +54,7 @@ namespace SistemC
             return _instance;
         }
 
-        private void label1_Click(object sender, EventArgs e)
-        {
 
-        }
-
-        private void txtUsuario_TextChanged(object sender, EventArgs e)
-        {
-
-        }
 
         private void txtUsuario_KeyUp(object sender, KeyEventArgs e)
         {
@@ -65,11 +70,17 @@ namespace SistemC
             if (e.KeyCode == Keys.Enter)
             {
                 String senhaDigitadaHash = Credencial.ComputeSHA256(txtSenha.Text, Credencial.SALT);
-                    if (txtUsuario.Text == _usuario.Credencial.User
-                        && senhaDigitadaHash == _usuario.Credencial.Senha)  ;
-                
-              if (txtUsuario.Text == _usuario.Credencial.User
-                    && txtSenha.Text == _usuario.Credencial.Senha)
+
+                if (txtUsuario.Text == _usuario.Credencial.User
+                    && senhaDigitadaHash == _usuario.Credencial.Senha)
+
+                // Mover foco para usuário
+                txtUsuario.Focus();
+                txtUsuario.SelectAll();
+
+                // validar usuario   
+                if (txtUsuario.Text == _usuario.Credencial.User
+                      && txtSenha.Text == _usuario.Credencial.Senha)
                 {
                     // Atualizar a data/hora do último acesso
                     _usuario.Credencial.UltimoAcesso = DateTime.Now;
@@ -78,19 +89,16 @@ namespace SistemC
                     txtUsuario.Clear();
                     txtSenha.Clear();
 
-                    // move foco para usuario  
-                    txtUsuario.Focus();
 
                     // fecha janela atual   
-                      Hide();
+                    Hide();
 
                     // abre janela do sistema
-                     Sistema.GetInstance(_usuario).Show();
-
-                    this.Show();
-
+                    //new Sistema().Show();
+                    Sistema mainForm = Sistema.GetInstance(_usuario);
+                    mainForm.ShowDialog();
                 }
-              else
+                else
                 {
                     txtSenha.Clear();
                     txtUsuario.Focus();
@@ -102,7 +110,15 @@ namespace SistemC
                 }
             }
         }
+        private void txtUsuario_TextChanged(object sender, EventArgs e)
+        {
+            lblAlerta.Hide();
+        }
+        private void label1_Click(object sender, EventArgs e)
+        {
 
+        }
     }
+}
    
 

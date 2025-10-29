@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -8,6 +9,7 @@ namespace SistemC
 {
     public class Usuario
     {
+        [Key]
         public UInt32 Id { get; set; }
 
         [Required]
@@ -15,6 +17,13 @@ namespace SistemC
         public String? Nome { get; set; }
         public String? Telefone { get; set; }
         public Credencial? Credencial { get; set; }
+
+        public override string ToString()
+        {
+            return Id
+               + ", " + Nome
+               + ", Credencial: " + Credencial?.Id;
+        }
 
     }
 }
