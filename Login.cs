@@ -30,9 +30,7 @@ namespace SistemC
             _usuario.Credencial.Gerente = true;
 
             if (lblAlerta != null) lblAlerta.Visible = false;
-
         }
-
 
         public static Login GetInstance()
         {
@@ -106,6 +104,5 @@ namespace SistemC
         }
 
     }
-}
    
 

@@ -9,9 +9,11 @@ namespace SistemC
     public class Usuario
     {
         public UInt32 Id { get; set; }
+
+        [Required]
+        [MaxLength(45)]
         public String? Nome { get; set; }
         public String? Telefone { get; set; }
-        public String? Email { get; set; }   
         public Credencial? Credencial { get; set; }
 
     }

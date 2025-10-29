@@ -8,7 +8,6 @@ using Microsoft.EntityFrameworkCore;
 using MySql.Data.MySqlClient;
 using System.Configuration;
 using System.Data.Common;
-using System.Data.Entity;
 
 namespace SistemC
 {
