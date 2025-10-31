@@ -95,8 +95,9 @@ namespace SistemC
 
                     // abre janela do sistema
                     //new Sistema().Show();
-                    Sistema mainForm = Sistema.GetInstance(_usuario);
-                    mainForm.ShowDialog();
+                    Sistema.GetInstance(_usuario).Show();
+
+                    this.Show();
                 }
                 else
                 {
