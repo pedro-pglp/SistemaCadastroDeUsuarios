@@ -15,10 +15,6 @@ namespace SistemC
         public UInt32 Id { get; set; }
         public const String SALT = "1FnM6_";
 
-        [Required]
-        [StringLength(250)]
-        public String? Email { get; set; }
-
         public String? User {  get; set; }
 
         private String? _senha;

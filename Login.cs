@@ -20,28 +20,6 @@ namespace SistemC
         {
             InitializeComponent();
 
-
-            Credencial credencial = new Credencial()
-            {
-                Id = 001,
-                User = "adm",
-                Senha = "Adm123",
-                Administrador = false
-            };
-
-            _usuario = new Usuario()
-            {
-                Id = 001,
-                Nome = "Ana Zaira",
-                Credencial = credencial
-            };
-
-            _usuario.Credencial = credencial;
-            _usuario.Credencial.User = "admin";
-            _usuario.Nome = "Administrador";
-            _usuario.Credencial.Senha = "Adm123";
-            _usuario.Credencial.Administrador = true;
-
             if (lblAlerta != null) lblAlerta.Visible = false;
         }
 
