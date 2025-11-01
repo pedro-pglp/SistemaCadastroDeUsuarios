@@ -1,10 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
-using MySql.Data.MySqlClient;
 
 namespace SistemC
 {
@@ -34,22 +29,9 @@ namespace SistemC
             }
         }
         
-        public static List<Credencial> FindAll()
-        {
-            try
-            {
-                using (Repository dbContext = new Repository())
-                {
-                    return dbContext.Credenciais.ToList();
-                }
-            }
-            catch (Exception)
-            {
-                throw;
-            }
-        }
+        
 
-        public static Credencial? FindById(Int64 id)
+        public static Credencial? FindById(UInt64 id)
         {
             try
             {
@@ -74,6 +56,34 @@ namespace SistemC
                     dbContext.Credenciais.Remove(credencial);
 
                     dbContext.SaveChanges();
+                }
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+        }
+        public static List<Credencial> FindAll()
+        {
+            try
+            {
+                using (Repository dbContext = new Repository())
+                {
+                    return dbContext.Credenciais.ToList();
+                }
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+        }
+        public static List<Credencial> FindAllWithUsuario()
+        {
+            try
+            {
+                using (Repository dbContext = new Repository())
+                {
+                    return dbContext.Credenciais.Include("Usuario").ToList();
                 }
             }
             catch (Exception)

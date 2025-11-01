@@ -84,14 +84,18 @@
             lblAlerta.Size = new Size(179, 25);
             lblAlerta.TabIndex = 5;
             lblAlerta.Text = "Credencial inválida";
+            lblAlerta.Visible = false;
+            lblAlerta.Click += lblAlerta_Click;
             // 
             // txtSenha
             // 
             txtSenha.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtSenha.Location = new Point(127, 173);
             txtSenha.Name = "txtSenha";
+            txtSenha.PasswordChar = '•';
             txtSenha.Size = new Size(271, 33);
             txtSenha.TabIndex = 4;
+            txtSenha.TextChanged += txtSenha_TextChanged;
             txtSenha.KeyUp += txtSenha_KeyUp;
             // 
             // txtUsuario

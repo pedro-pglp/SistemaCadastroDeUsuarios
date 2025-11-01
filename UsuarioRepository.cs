@@ -30,6 +30,37 @@ namespace SistemC
             }
         }
 
+      
+        public static Usuario? FindById(UInt64 id)
+        {
+            try
+            {
+                using (Repository dbContext = new Repository())
+                {
+                    return dbContext.Usuarios.Find(id);
+                }
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+        }
+        public static Usuario? FindByIdWCredencial(UInt64 id)
+        {
+            try
+            {
+                using (Repository dbContext = new Repository())
+                {
+                    return dbContext.Usuarios
+                        .Include(u => u.Credencial)                       
+                        .FirstOrDefault(u => u.Id == id);
+                }
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+        }
         public static List<Usuario> FindAll()
         {
             try
@@ -44,65 +75,13 @@ namespace SistemC
                 throw;
             }
         }
-        public static Usuario FindById(Int64 id)
+        public static List<Usuario> FindAllWhithCredencial()
         {
             try
             {
                 using (Repository dbContext = new Repository())
                 {
-                    return dbContext.Usuarios.Find(id);
-                }
-            }
-            catch (Exception)
-            {
-                throw;
-            }
-        }
-        public static Usuario FindByIdWCredencial(Int64 id)
-        {
-            try
-            {
-                using (Repository dbContext = new Repository())
-                {
-                    return dbContext.Usuarios
-                        .Include("Credencial")
-                        .Where(u => u.Id == id)
-                        .FirstOrDefault<Usuario>();
-                }
-            }
-            catch (Exception)
-            {
-                throw;
-            }
-        }
-
-        public static List<Usuario> FindByPartialName(String partialName)
-        {
-            try
-            {
-                using (Repository dbContext = new Repository())
-                {
-                    return dbContext.Usuarios
-                        .Where(u => u.Nome.Contains(partialName))
-                        .ToList<Usuario>();
-                }
-            }
-            catch (Exception)
-            {
-                throw;
-            }
-        }
-
-        public static void Remove(Usuario usuario)
-        {
-            try
-            {
-                using (Repository dbContext = new Repository())
-                {
-                    dbContext.Usuarios.Attach(usuario);
-                    dbContext.Usuarios.Remove(usuario);
-
-                    dbContext.SaveChanges();
+                    return dbContext.Usuarios.Include("Credencial").ToList();
                 }
             }
             catch (Exception)

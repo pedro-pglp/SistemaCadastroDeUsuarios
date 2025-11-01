@@ -7,32 +7,23 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Security.Cryptography;
 
 namespace SistemC
 {
     public partial class Login : Form
     {
         private static Login? _instance;
-        private Usuario _usuario;
+        private Usuario _usuarioRelacional;
 
-        public Login()
+        private Login()
         {
             InitializeComponent();
-
-            if (lblAlerta != null) lblAlerta.Visible = false;
         }
 
         public static Login GetInstance()
         {
-            if (_instance == null)
-            {
-                _instance = new Login();
-            }
-            return _instance;
+            return _instance ?? (_instance = new Login());
         }
-
-
 
         private void txtUsuario_KeyUp(object sender, KeyEventArgs e)
         {
@@ -47,45 +38,61 @@ namespace SistemC
         {
             if (e.KeyCode == Keys.Enter)
             {
-                String senhaDigitadaHash = Credencial.ComputeSHA256(txtSenha.Text, Credencial.SALT);
-
-                if (txtUsuario.Text == _usuario.Credencial.User
-                    && senhaDigitadaHash == _usuario.Credencial.Senha)
+                // Lista Credencial
+                List<Credencial> _credenciais = new List<Credencial>();
+                _credenciais = CredencialRepository.FindAllWithUsuario();
 
                 // Mover foco para usuário
                 txtUsuario.Focus();
                 txtUsuario.SelectAll();
 
-                // validar usuario   
-                if (txtUsuario.Text == _usuario.Credencial.User
-                      && txtSenha.Text == _usuario.Credencial.Senha)
-                {
-                    // Atualizar a data/hora do último acesso
-                    _usuario.Credencial.UltimoAcesso = DateTime.Now;
+                // controla se o usuário existe
+                bool usuarioEncontrado = false; 
 
-                    // limpa o formulario
+                foreach (Credencial u in _credenciais)
+                {
+                    if (u.Nome == txtUsuario.Text)
+                    {
+                        usuarioEncontrado = true;
+
+                        if (u.Senha == Credencial.ComputeSHA256(txtSenha.Text, Credencial.SALT))
+                        {
+                            _usuarioRelacional = u.Usuario;
+
+                            // Atualizar a data/hora do último acesso
+                            //Usuario.Credencial.UltimoAcesso = DateTime.Now;
+
+                            // limpa o formulario
+                            txtUsuario.Clear();
+                            txtSenha.Clear();
+
+
+                            // fecha janela atual   
+                            Hide();
+
+                            // abre janela do sistema
+                            //new Sistema().Show();
+                            Sistema.GetInstance(_usuarioRelacional).Show();
+
+
+                        }
+                        else
+                        {
+                            // mostra alerta se tiver errado
+                            txtSenha.Clear();
+                            lblAlerta.Visible = true;
+
+                        }
+
+                        break;
+                    }
+                }
+                // Caso nenhum usuário tenha sido encontrado:
+                if (!usuarioEncontrado)
+                {
                     txtUsuario.Clear();
                     txtSenha.Clear();
-
-
-                    // fecha janela atual   
-                    Hide();
-
-                    // abre janela do sistema
-                    //new Sistema().Show();
-                    Sistema.GetInstance(_usuario).Show();
-
-                    this.Show();
-                }
-                else
-                {
-                    txtSenha.Clear();
-                    txtUsuario.Focus();
-
-                    // mostra alerta se tiver errado
                     lblAlerta.Visible = true;
-                    txtUsuario.Focus();
-                    txtUsuario.SelectAll();
                 }
             }
         }
@@ -94,6 +101,16 @@ namespace SistemC
             lblAlerta.Hide();
         }
         private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtSenha_TextChanged(object sender, EventArgs e)
+        {
+            lblAlerta.Hide();
+        }
+
+        private void lblAlerta_Click(object sender, EventArgs e)
         {
 
         }

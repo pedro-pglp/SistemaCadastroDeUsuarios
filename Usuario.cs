@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -10,23 +11,36 @@ namespace SistemC
     public class Usuario
     {
         [Key]
-        public UInt32 Id { get; set; }
+        public UInt64 Id { get; set; }
 
         [Required]
         [MaxLength(45)]
         public String? Nome { get; set; }
+
+        [MaxLength(13)]
         public String? Telefone { get; set; }
 
         [Required]
         [StringLength(250)]
         public String? Email { get; set; }
-        public Credencial? Credencial { get; set; }
+        private Credencial _credencial;
 
-        public override string ToString()
+        [ForeignKey("credencial_id")]
+        public Credencial Credencial
         {
-            return Id
-               + ", " + Nome
-               + ", Credencial: " + Credencial?.Id;
+            get => _credencial;
+            
+            set
+            {
+                value.Usuario = this;
+                _credencial = value;
+            }
+        }
+
+  
+        public override String? ToString()
+        {
+            return Nome;            
         }
 
     }

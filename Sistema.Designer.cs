@@ -30,60 +30,55 @@
         {
             menuStrip1 = new MenuStrip();
             mnuarquivo = new ToolStripMenuItem();
-            sairToolStripMenuItem = new ToolStripMenuItem();
-            mnucadastro = new ToolStripMenuItem();
+            mnuSairAquivo = new ToolStripMenuItem();
+            mnuCadastro = new ToolStripMenuItem();
             mnuUsuarioCredencial = new ToolStripMenuItem();
-            mnuCadastroAdmin = new ToolStripMenuItem();
             mnuRelatorio = new ToolStripMenuItem();
             mnuUsuariosRelatorip = new ToolStripMenuItem();
             mnuAjuda = new ToolStripMenuItem();
             mnuSobreAjuda = new ToolStripMenuItem();
+            staUltimoAcesso = new StatusStrip();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
             // menuStrip1
             // 
-            menuStrip1.Items.AddRange(new ToolStripItem[] { mnuarquivo, mnucadastro, mnuRelatorio, mnuAjuda });
+            menuStrip1.Items.AddRange(new ToolStripItem[] { mnuarquivo, mnuCadastro, mnuRelatorio, mnuAjuda });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
-            menuStrip1.Size = new Size(800, 24);
+            menuStrip1.Size = new Size(799, 24);
             menuStrip1.TabIndex = 0;
             menuStrip1.Text = "menuStrip1";
             // 
             // mnuarquivo
             // 
-            mnuarquivo.DropDownItems.AddRange(new ToolStripItem[] { sairToolStripMenuItem });
+            mnuarquivo.DropDownItems.AddRange(new ToolStripItem[] { mnuSairAquivo });
             mnuarquivo.Name = "mnuarquivo";
             mnuarquivo.Size = new Size(61, 20);
             mnuarquivo.Text = "&Arquivo";
             mnuarquivo.Click += arquivoToolStripMenuItem_Click;
             // 
-            // sairToolStripMenuItem
+            // mnuSairAquivo
             // 
-            sairToolStripMenuItem.Name = "sairToolStripMenuItem";
-            sairToolStripMenuItem.RightToLeftAutoMirrorImage = true;
-            sairToolStripMenuItem.Size = new Size(93, 22);
-            sairToolStripMenuItem.Text = "&Sair";
-            sairToolStripMenuItem.Click += mnuArquivoSair_Click;
+            mnuSairAquivo.Name = "mnuSairAquivo";
+            mnuSairAquivo.RightToLeftAutoMirrorImage = true;
+            mnuSairAquivo.Size = new Size(93, 22);
+            mnuSairAquivo.Text = "&Sair";
+            mnuSairAquivo.Click += mnuArquivoSair_Click;
             // 
-            // mnucadastro
+            // mnuCadastro
             // 
-            mnucadastro.DropDownItems.AddRange(new ToolStripItem[] { mnuUsuarioCredencial, mnuCadastroAdmin });
-            mnucadastro.Name = "mnucadastro";
-            mnucadastro.Size = new Size(72, 20);
-            mnucadastro.Text = "&Cadasatro";
+            mnuCadastro.DropDownItems.AddRange(new ToolStripItem[] { mnuUsuarioCredencial });
+            mnuCadastro.Name = "mnuCadastro";
+            mnuCadastro.Size = new Size(72, 20);
+            mnuCadastro.Text = "&Cadasatro";
             // 
             // mnuUsuarioCredencial
             // 
             mnuUsuarioCredencial.Name = "mnuUsuarioCredencial";
-            mnuUsuarioCredencial.Size = new Size(114, 22);
+            mnuUsuarioCredencial.Size = new Size(180, 22);
             mnuUsuarioCredencial.Text = "&Usuário";
-            // 
-            // mnuCadastroAdmin
-            // 
-            mnuCadastroAdmin.Name = "mnuCadastroAdmin";
-            mnuCadastroAdmin.Size = new Size(114, 22);
-            mnuCadastroAdmin.Text = "&ADMIN";
+            mnuUsuarioCredencial.Click += mnuCadastroUsuarioClick;
             // 
             // mnuRelatorio
             // 
@@ -112,16 +107,30 @@
             mnuSobreAjuda.Size = new Size(104, 22);
             mnuSobreAjuda.Text = "&Sobre";
             // 
+            // staUltimoAcesso
+            // 
+            staUltimoAcesso.Location = new Point(0, 374);
+            staUltimoAcesso.Name = "staUltimoAcesso";
+            staUltimoAcesso.Size = new Size(799, 22);
+            staUltimoAcesso.TabIndex = 2;
+            staUltimoAcesso.Text = "statusStrip1";
+            // 
             // Sistema
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(799, 396);
+            Controls.Add(staUltimoAcesso);
             Controls.Add(menuStrip1);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+            IsMdiContainer = true;
             MainMenuStrip = menuStrip1;
             Name = "Sistema";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "Sistema";
+            WindowState = FormWindowState.Maximized;
             FormClosing += Sistema_FormClosing;
+            FormClosed += Sistema_FormClosed;
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
             ResumeLayout(false);
@@ -132,13 +141,13 @@
 
         private MenuStrip menuStrip1;
         private ToolStripMenuItem mnuarquivo;
-        private ToolStripMenuItem sairToolStripMenuItem;
-        private ToolStripMenuItem mnucadastro;
+        private ToolStripMenuItem mnuSairAquivo;
         private ToolStripMenuItem mnuRelatorio;
         private ToolStripMenuItem mnuUsuariosRelatorip;
         private ToolStripMenuItem mnuAjuda;
         private ToolStripMenuItem mnuSobreAjuda;
         private ToolStripMenuItem mnuUsuarioCredencial;
-        private ToolStripMenuItem mnuCadastroAdmin;
+        private StatusStrip staUltimoAcesso;
+        private ToolStripMenuItem mnuCadastro;
     }
 }

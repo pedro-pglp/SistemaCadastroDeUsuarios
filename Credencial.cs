@@ -1,26 +1,24 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Security.Cryptography;
 using System.Text;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.ListView;
 
 namespace SistemC
 {
+    [Table("tbl_credeial")]
     public class Credencial
     {
-        public UInt32 Id { get; set; }
+        public UInt64 Id { get; set; } 
+
         public const String SALT = "1FnM6_";
+        public String? Nome {  get; set; }
 
-        public String? User {  get; set; }
-
-        private String? _senha;
+        private String _senha;
         [Required]
         [StringLength(64)]
-        public String? Senha
+        public String Senha
         {
             get => _senha;
             set
@@ -28,11 +26,11 @@ namespace SistemC
                 _senha = ComputeSHA256(value, SALT);
             }
         }
-        public Boolean Administrador { get; set; } = false;
+        public Boolean Gerente { get; set; } = false;
         public DateTime? UltimoAcesso { get; set; }
 
         [Required]
-        public Usuario? UsuarioRelacinado { get; set; }
+        public Usuario Usuario { get; set; }
 
         #region Hashing
         public static String ComputeSHA256(String input)
@@ -67,6 +65,11 @@ namespace SistemC
             return hash;
         }
         #endregion
+
+        public override String ToString()
+        {
+            return "Nome: " + Nome + "\nSenha: " + Senha + "\nAdministrador?: " + Gerente;
+        }
 
     }
 }
