@@ -7,7 +7,6 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement.ListView;
 
 namespace SistemC
 {
-    [Table("tbl_credeial")]
     public class Credencial
     {
         public UInt64 Id { get; set; } 
@@ -27,11 +26,11 @@ namespace SistemC
             }
         }
         public Boolean Gerente { get; set; } = false;
-        public DateTime? UltimoAcesso { get; set; }
+        public DateTime UltimoAcesso { get; set; }
 
         [Required]
-        public Usuario Usuario { get; set; }
-
+        public Usuario? Usuario { get; set; }
+        
         #region Hashing
         public static String ComputeSHA256(String input)
         {

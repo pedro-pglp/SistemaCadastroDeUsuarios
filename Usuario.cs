@@ -17,12 +17,13 @@ namespace SistemC
         [MaxLength(45)]
         public String? Nome { get; set; }
 
-        [MaxLength(13)]
+        [MaxLength(15)]
         public String? Telefone { get; set; }
 
         [Required]
         [StringLength(250)]
         public String? Email { get; set; }
+
         private Credencial _credencial;
 
         [ForeignKey("credencial_id")]

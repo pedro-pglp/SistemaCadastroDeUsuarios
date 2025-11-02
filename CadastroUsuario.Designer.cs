@@ -29,6 +29,9 @@
         private void InitializeComponent()
         {
             pnlCadastroUsuario = new Panel();
+            lblAlertaEmaiExiste = new Label();
+            lblAlertaUsuarioExiste = new Label();
+            lblAlertaCampos = new Label();
             lblAlertaSalvo = new Label();
             btnSalvarCadastro = new Button();
             chkGerenteCadastro = new CheckBox();
@@ -49,6 +52,9 @@
             // 
             pnlCadastroUsuario.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             pnlCadastroUsuario.Controls.Add(lblAlertaSalvo);
+            pnlCadastroUsuario.Controls.Add(lblAlertaEmaiExiste);
+            pnlCadastroUsuario.Controls.Add(lblAlertaUsuarioExiste);
+            pnlCadastroUsuario.Controls.Add(lblAlertaCampos);
             pnlCadastroUsuario.Controls.Add(btnSalvarCadastro);
             pnlCadastroUsuario.Controls.Add(chkGerenteCadastro);
             pnlCadastroUsuario.Controls.Add(mskTelefoneCadastro);
@@ -66,15 +72,54 @@
             pnlCadastroUsuario.Size = new Size(360, 322);
             pnlCadastroUsuario.TabIndex = 0;
             // 
+            // lblAlertaEmaiExiste
+            // 
+            lblAlertaEmaiExiste.AutoSize = true;
+            lblAlertaEmaiExiste.BackColor = Color.Yellow;
+            lblAlertaEmaiExiste.Font = new Font("Microsoft Sans Serif", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblAlertaEmaiExiste.ForeColor = Color.Red;
+            lblAlertaEmaiExiste.Location = new Point(13, 297);
+            lblAlertaEmaiExiste.Name = "lblAlertaEmaiExiste";
+            lblAlertaEmaiExiste.Size = new Size(189, 16);
+            lblAlertaEmaiExiste.TabIndex = 16;
+            lblAlertaEmaiExiste.Text = "Este email já está em uso.";
+            lblAlertaEmaiExiste.Visible = false;
+            // 
+            // lblAlertaUsuarioExiste
+            // 
+            lblAlertaUsuarioExiste.AutoSize = true;
+            lblAlertaUsuarioExiste.BackColor = Color.Yellow;
+            lblAlertaUsuarioExiste.Font = new Font("Microsoft Sans Serif", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblAlertaUsuarioExiste.ForeColor = Color.Red;
+            lblAlertaUsuarioExiste.Location = new Point(20, 297);
+            lblAlertaUsuarioExiste.Name = "lblAlertaUsuarioExiste";
+            lblAlertaUsuarioExiste.Size = new Size(249, 16);
+            lblAlertaUsuarioExiste.TabIndex = 14;
+            lblAlertaUsuarioExiste.Text = "Este nome de usuário está em uso.";
+            lblAlertaUsuarioExiste.Visible = false;
+            // 
+            // lblAlertaCampos
+            // 
+            lblAlertaCampos.AutoSize = true;
+            lblAlertaCampos.BackColor = Color.Yellow;
+            lblAlertaCampos.Font = new Font("Microsoft Sans Serif", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblAlertaCampos.ForeColor = Color.Red;
+            lblAlertaCampos.Location = new Point(13, 297);
+            lblAlertaCampos.Name = "lblAlertaCampos";
+            lblAlertaCampos.Size = new Size(256, 16);
+            lblAlertaCampos.TabIndex = 13;
+            lblAlertaCampos.Text = "Os campos devem ser preenchidos.";
+            lblAlertaCampos.Visible = false;
+            // 
             // lblAlertaSalvo
             // 
             lblAlertaSalvo.AutoSize = true;
             lblAlertaSalvo.BackColor = Color.Silver;
-            lblAlertaSalvo.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblAlertaSalvo.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblAlertaSalvo.ForeColor = Color.Green;
-            lblAlertaSalvo.Location = new Point(8, 290);
+            lblAlertaSalvo.Location = new Point(13, 293);
             lblAlertaSalvo.Name = "lblAlertaSalvo";
-            lblAlertaSalvo.Size = new Size(193, 25);
+            lblAlertaSalvo.Size = new Size(151, 20);
             lblAlertaSalvo.TabIndex = 12;
             lblAlertaSalvo.Text = "Usuário Cadastrado!";
             lblAlertaSalvo.Visible = false;
@@ -82,7 +127,7 @@
             // 
             // btnSalvarCadastro
             // 
-            btnSalvarCadastro.Location = new Point(262, 278);
+            btnSalvarCadastro.Location = new Point(272, 250);
             btnSalvarCadastro.Name = "btnSalvarCadastro";
             btnSalvarCadastro.Size = new Size(75, 23);
             btnSalvarCadastro.TabIndex = 11;
@@ -94,7 +139,7 @@
             // 
             chkGerenteCadastro.AutoSize = true;
             chkGerenteCadastro.Font = new Font("Segoe UI Semibold", 14.25F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
-            chkGerenteCadastro.Location = new Point(102, 258);
+            chkGerenteCadastro.Location = new Point(102, 245);
             chkGerenteCadastro.Name = "chkGerenteCadastro";
             chkGerenteCadastro.Size = new Size(99, 29);
             chkGerenteCadastro.TabIndex = 10;
@@ -110,6 +155,7 @@
             mskTelefoneCadastro.Name = "mskTelefoneCadastro";
             mskTelefoneCadastro.Size = new Size(119, 29);
             mskTelefoneCadastro.TabIndex = 9;
+            mskTelefoneCadastro.MaskInputRejected += mskTelefoneCadastro_MaskInputRejected;
             mskTelefoneCadastro.KeyUp += mskTelefoneCadastro_KeyUp;
             // 
             // txtSenhaCadastro
@@ -117,8 +163,10 @@
             txtSenhaCadastro.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtSenhaCadastro.Location = new Point(102, 210);
             txtSenhaCadastro.Name = "txtSenhaCadastro";
+            txtSenhaCadastro.PasswordChar = '•';
             txtSenhaCadastro.Size = new Size(197, 29);
             txtSenhaCadastro.TabIndex = 8;
+            txtSenhaCadastro.TextChanged += txtSenhaCadastro_TextChanged;
             txtSenhaCadastro.KeyUp += txtSenhaCadastro_KeyUp;
             // 
             // txtUsuarioCadastro
@@ -128,6 +176,7 @@
             txtUsuarioCadastro.Name = "txtUsuarioCadastro";
             txtUsuarioCadastro.Size = new Size(197, 29);
             txtUsuarioCadastro.TabIndex = 7;
+            txtUsuarioCadastro.TextChanged += txtUsuarioCadastro_TextChanged;
             txtUsuarioCadastro.KeyUp += txtUsuarioCadastro_KeyUp;
             // 
             // txtEmailCadastro
@@ -137,6 +186,7 @@
             txtEmailCadastro.Name = "txtEmailCadastro";
             txtEmailCadastro.Size = new Size(197, 29);
             txtEmailCadastro.TabIndex = 6;
+            txtEmailCadastro.TextChanged += txtEmailCadastro_TextChanged;
             txtEmailCadastro.KeyUp += txtEmailCadastro_KeyUp;
             // 
             // txtNomeCadastro
@@ -146,6 +196,7 @@
             txtNomeCadastro.Name = "txtNomeCadastro";
             txtNomeCadastro.Size = new Size(197, 29);
             txtNomeCadastro.TabIndex = 5;
+            txtNomeCadastro.TextChanged += txtNomeCadastro_TextChanged;
             txtNomeCadastro.KeyUp += txtNomeCadastro_KeyUp;
             // 
             // lblSenhaCadastro
@@ -204,8 +255,8 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(384, 346);
             Controls.Add(pnlCadastroUsuario);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
-            MinimizeBox = false;
             Name = "CadastroUsuario";
             Text = "CadastroUsuario";
             pnlCadastroUsuario.ResumeLayout(false);
@@ -229,5 +280,8 @@
         private CheckBox chkGerenteCadastro;
         private Button btnSalvarCadastro;
         private Label lblAlertaSalvo;
+        private Label lblAlertaCampos;
+        private Label lblAlertaUsuarioExiste;
+        private Label lblAlertaEmaiExiste;
     }
 }

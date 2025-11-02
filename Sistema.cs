@@ -16,14 +16,15 @@ namespace SistemC
             Text = "Sistema [v0/1] / " + usuario.Nome;
             mnuCadastro.Enabled = usuario.Credencial.Gerente;
 
+
+            _credencial = UsuarioRepository.FindByIdWCredencial(usuario.Id)?.Credencial;
+
             if (usuario.Credencial.UltimoAcesso == new DateTime(0001, 01, 01, 00, 00, 00))
-                staUltimoAcesso.Visible = false;
+                staBarraUltimoAcesso.Visible = false;
 
-            _credencial = UsuarioRepository.FindByIdWCredencial
-                (usuario.Id)?.Credencial;
+            _credencial = UsuarioRepository.FindByIdWCredencial(usuario.Id)?.Credencial;
 
-            staUltimoAcesso.Text =
-                $"Ultimo Acesso:  {_credencial.UltimoAcesso}";
+            staBarraUltimoAcesso.Text = $"Último Acesso: {_credencial.UltimoAcesso}";
         }
 
         public static Sistema GetInstance(Usuario usuario)
@@ -42,7 +43,11 @@ namespace SistemC
 
         private void relatórioToolStripMenuItem_Click(object sender, EventArgs e)
         {
-
+            Relatorio listajanela = Relatorio.GetInstance();
+            listajanela.MdiParent = this;
+            listajanela.BringToFront();
+            listajanela.WindowState = FormWindowState.Normal;
+            listajanela.Show();
         }
 
         private void mnuArquivoSair_Click(object sender, EventArgs e)
@@ -54,11 +59,13 @@ namespace SistemC
         private void Sistema_FormClosing(object sender, FormClosingEventArgs e)
         {
             Login.GetInstance().Show();
+            _credencial.UltimoAcesso = DateTime.Now;
+            CredencialRepository.SaveOrUpdate(_credencial);
         }
 
         private void Sistema_FormClosed(object sender, FormClosedEventArgs e)
         {
-            
+
         }
 
         private void m(object sender, EventArgs e)
@@ -78,6 +85,20 @@ namespace SistemC
             cadastroUsuarioForm.BringToFront();
             cadastroUsuarioForm.WindowState = FormWindowState.Normal;
             cadastroUsuarioForm.Show();
+        }
+
+        private void mnuCadastro_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void mnuSobreAjuda_Click(object sender, EventArgs e)
+        {
+            Sobre sobre = Sobre.GetInstance();
+            sobre.MdiParent = this;
+            sobre.BringToFront();
+            sobre.WindowState = FormWindowState.Normal;
+            sobre.Show();
         }
     }
 }

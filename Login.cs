@@ -79,6 +79,7 @@ namespace SistemC
                         else
                         {
                             // mostra alerta se tiver errado
+                            txtUsuario.Clear();
                             txtSenha.Clear();
                             lblAlerta.Visible = true;
 

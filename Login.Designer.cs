@@ -124,6 +124,8 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(461, 322);
             Controls.Add(panel1);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
             Name = "Login";
             Text = "Login";
             panel1.ResumeLayout(false);

@@ -74,15 +74,45 @@ namespace SistemC
 
         private void Save()
         {
+            // Deixando todos os alertas invisíveis
+            lblAlertaCampos.Visible = false;
+            lblAlertaSalvo.Visible = false;
+            lblAlertaEmaiExiste.Visible = false;
+            lblAlertaUsuarioExiste.Visible = false;
+
+            // Verificando se as caixas de texto estão vazias
+            if (txtNomeCadastro.Text.Trim() == "" || txtEmailCadastro.Text.Trim() == ""
+                || mskTelefoneCadastro.Text.Trim() == "()-"
+                || txtUsuarioCadastro.Text.Trim() == "" || txtSenhaCadastro.Text.Trim() == "")
+            {
+                lblAlertaCampos.Visible = true;
+                return;
+            }
+
+            // Verificando se o email já existe
+            foreach (Usuario u in UsuarioRepository.FindAll())
+            {
+                if (u.Email == txtEmailCadastro.Text)
+                {
+                    lblAlertaEmaiExiste.Visible = true;
+                    txtEmailCadastro.Focus();
+                    txtEmailCadastro.SelectAll();
+                    return;
+                }
+            }          
+
+            // Verificando se o nome de usuário já existe 
             foreach (Credencial c in CredencialRepository.FindAll())
             {
                 if (c.Nome == txtUsuarioCadastro.Text)
                 {
+                    lblAlertaUsuarioExiste.Visible = true;
                     txtUsuarioCadastro.Focus();
                     txtUsuarioCadastro.SelectAll();
                     return;
                 }
-            }
+            }        
+
             Credencial novaCredencial = new Credencial()
             {
                 Nome = txtUsuarioCadastro.Text,
@@ -100,7 +130,7 @@ namespace SistemC
 
             UsuarioRepository.SaveOrUpdate(novoUsuario);
             lblAlertaSalvo.Visible = true;
-
+            
             // Limpa todos os campos após salvar
             txtNomeCadastro.Clear();
             txtEmailCadastro.Clear();
@@ -111,6 +141,7 @@ namespace SistemC
 
             // volta o foco para o primeiro campo
             txtNomeCadastro.Focus();
+            lblAlertaSalvo.Visible = true;                                         
         }
 
         private void chkGerenteCadastro_CheckedChanged(object sender, EventArgs e)
@@ -121,6 +152,47 @@ namespace SistemC
         private void lblAlertaSalvo_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void txtNomeCadastro_TextChanged(object sender, EventArgs e)
+        {
+            lblAlertaCampos.Visible = false;
+            lblAlertaSalvo.Visible = false;
+            lblAlertaEmaiExiste.Visible = false;         
+            lblAlertaUsuarioExiste.Visible = false;
+
+        }
+
+        private void txtEmailCadastro_TextChanged(object sender, EventArgs e)
+        {
+            lblAlertaCampos.Visible = false;
+            lblAlertaSalvo.Visible = false;
+            lblAlertaEmaiExiste.Visible = false;
+            lblAlertaUsuarioExiste.Visible = false;
+        }
+
+        private void mskTelefoneCadastro_MaskInputRejected(object sender, MaskInputRejectedEventArgs e)
+        {
+            lblAlertaCampos.Visible = false;
+            lblAlertaSalvo.Visible = false;
+            lblAlertaEmaiExiste.Visible = false;
+            lblAlertaUsuarioExiste.Visible = false;
+        }
+
+        private void txtUsuarioCadastro_TextChanged(object sender, EventArgs e)
+        {
+            lblAlertaCampos.Visible = false;
+            lblAlertaSalvo.Visible = false;
+            lblAlertaEmaiExiste.Visible = false;
+            lblAlertaUsuarioExiste.Visible = false;
+        }
+
+        private void txtSenhaCadastro_TextChanged(object sender, EventArgs e)
+        {
+            lblAlertaCampos.Visible = false;
+            lblAlertaSalvo.Visible = false;
+            lblAlertaEmaiExiste.Visible = false;
+            lblAlertaUsuarioExiste.Visible = false;
         }
     }
 }

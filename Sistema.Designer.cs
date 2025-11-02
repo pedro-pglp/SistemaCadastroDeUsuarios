@@ -38,7 +38,9 @@
             mnuAjuda = new ToolStripMenuItem();
             mnuSobreAjuda = new ToolStripMenuItem();
             staUltimoAcesso = new StatusStrip();
+            staBarraUltimoAcesso = new ToolStripStatusLabel();
             menuStrip1.SuspendLayout();
+            staUltimoAcesso.SuspendLayout();
             SuspendLayout();
             // 
             // menuStrip1
@@ -70,13 +72,14 @@
             // 
             mnuCadastro.DropDownItems.AddRange(new ToolStripItem[] { mnuUsuarioCredencial });
             mnuCadastro.Name = "mnuCadastro";
-            mnuCadastro.Size = new Size(72, 20);
-            mnuCadastro.Text = "&Cadasatro";
+            mnuCadastro.Size = new Size(66, 20);
+            mnuCadastro.Text = "&Cadastro";
+            mnuCadastro.Click += mnuCadastro_Click;
             // 
             // mnuUsuarioCredencial
             // 
             mnuUsuarioCredencial.Name = "mnuUsuarioCredencial";
-            mnuUsuarioCredencial.Size = new Size(180, 22);
+            mnuUsuarioCredencial.Size = new Size(114, 22);
             mnuUsuarioCredencial.Text = "&Usuário";
             mnuUsuarioCredencial.Click += mnuCadastroUsuarioClick;
             // 
@@ -90,7 +93,7 @@
             // mnuUsuariosRelatorip
             // 
             mnuUsuariosRelatorip.Name = "mnuUsuariosRelatorip";
-            mnuUsuariosRelatorip.Size = new Size(119, 22);
+            mnuUsuariosRelatorip.Size = new Size(180, 22);
             mnuUsuariosRelatorip.Text = "&Usuários";
             mnuUsuariosRelatorip.Click += relatórioToolStripMenuItem_Click;
             // 
@@ -104,16 +107,24 @@
             // mnuSobreAjuda
             // 
             mnuSobreAjuda.Name = "mnuSobreAjuda";
-            mnuSobreAjuda.Size = new Size(104, 22);
+            mnuSobreAjuda.Size = new Size(180, 22);
             mnuSobreAjuda.Text = "&Sobre";
+            mnuSobreAjuda.Click += mnuSobreAjuda_Click;
             // 
             // staUltimoAcesso
             // 
+            staUltimoAcesso.Items.AddRange(new ToolStripItem[] { staBarraUltimoAcesso });
             staUltimoAcesso.Location = new Point(0, 374);
             staUltimoAcesso.Name = "staUltimoAcesso";
             staUltimoAcesso.Size = new Size(799, 22);
             staUltimoAcesso.TabIndex = 2;
             staUltimoAcesso.Text = "statusStrip1";
+            // 
+            // staBarraUltimoAcesso
+            // 
+            staBarraUltimoAcesso.Name = "staBarraUltimoAcesso";
+            staBarraUltimoAcesso.Size = new Size(86, 17);
+            staBarraUltimoAcesso.Text = "Último Acesso:";
             // 
             // Sistema
             // 
@@ -133,6 +144,8 @@
             FormClosed += Sistema_FormClosed;
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
+            staUltimoAcesso.ResumeLayout(false);
+            staUltimoAcesso.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -149,5 +162,6 @@
         private ToolStripMenuItem mnuUsuarioCredencial;
         private StatusStrip staUltimoAcesso;
         private ToolStripMenuItem mnuCadastro;
+        private ToolStripStatusLabel staBarraUltimoAcesso;
     }
 }
